@@ -10,14 +10,13 @@ import re
 import subprocess
 import sys
 import tempfile
-import zipfile
 
 import pcbnew
 
+from gerbers import gerbers
 from kicad_paths import KICAD_CLI
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the project folder, above scripts/
-LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts'
 
 # JLC orients and centres each part by its own footprint for that LCSC part, which can differ from KiCad's.
 # By LCSC part: degrees added to KiCad's rotation, and the offset in mm from the KiCad footprint origin to
@@ -53,18 +52,8 @@ def natural(ref):
     return (m.group(1), int(m.group(2))) if m else (ref, 0)
 
 
-def gerbers(pcb, zip_path, tmp, sha):
-    d = os.path.join(tmp, 'gerbers')
-    os.makedirs(d)
-    cli('pcb', 'export', 'gerbers', '--layers', LAYERS, '--no-x2', '--subtract-soldermask', '-D', 'COMMIT=' + sha,
-        '-o', d + '/', pcb)
-    cli('pcb', 'export', 'drill', '--format', 'excellon', '--excellon-units', 'mm', '--excellon-zeros-format', 'decimal',
-        '--excellon-oval-format', 'alternate', '--excellon-separate-th', '-o', d + '/', pcb)
-    names = sorted(os.listdir(d))
-    with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
-        for n in names:
-            z.write(os.path.join(d, n), n)
-    return names
+def lcsc_part(fp):
+    return next((f.GetText() for f in fp.GetFields() if f.GetName() == 'LCSC'), '')
 
 
 def bom(board, path, bottom):
@@ -73,8 +62,7 @@ def bom(board, path, bottom):
     for fp in board.GetFootprints():
         if fp.IsDNP() or fp.IsExcludedFromBOM() or (fp.IsFlipped() and not bottom):
             continue
-        lcsc = fp.GetFieldText('LCSC') if fp.HasFieldByName('LCSC') else ''
-        key = (fp.GetValue(), fp.GetFPID().GetLibItemName().wx_str(), lcsc)
+        key = (fp.GetValue(), fp.GetFPID().GetLibItemName().wx_str(), lcsc_part(fp))
         groups.setdefault(key, []).append(fp.GetReference())
     rows = sorted(groups.items(), key=lambda kv: natural(min(kv[1], key=natural)))
     with open(path, 'w', newline='') as f:
@@ -112,8 +100,7 @@ def main(variant, out):
     board = pcbnew.LoadBoard(pcb)
     with tempfile.TemporaryDirectory() as tmp:
         names = gerbers(pcb, os.path.join(out, project + '-gerbers.zip'), tmp, sha)
-        lcsc = {fp.GetReference(): fp.GetFieldText('LCSC') if fp.HasFieldByName('LCSC') else ''
-                for fp in board.GetFootprints()}
+        lcsc = {fp.GetReference(): lcsc_part(fp) for fp in board.GetFootprints()}
         pos = os.path.join(tmp, 'pos.csv')
         cli('pcb', 'export', 'pos', '--format', 'csv', '--units', 'mm', '--side', 'both', '--exclude-dnp', '-o', pos,
             pcb)

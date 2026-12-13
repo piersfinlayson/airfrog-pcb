@@ -33,6 +33,26 @@ Check the parts' positions in JLCPCB's preview before you place the order.
 
 For the Pro replace `mini` with `pro` in the filenames.
 
+### Panels
+
+Use `scripts/panelise.py` to create an Airfrog panel.
+
+For 5 rows of 6 Airfrog Minis:
+
+```bash
+python3 scripts/panelise.py --board mini --rows 5 --cols 6 --out build/panel
+```
+
+The script requires KiCad 9. It reads the board files from the latest release unless one of these is set:
+
+- `--tag`: the release with that tag
+- `--local`: the files written by `scripts/generate.sh`
+
+Upload the files in `build/panel` as for a single board. Also choose:
+
+- panel by customer
+- edge rails, tooling holes and fiducials added by customer
+
 ## Design
 
 Schematics:

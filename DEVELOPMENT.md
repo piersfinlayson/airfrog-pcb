@@ -176,7 +176,7 @@ The Release workflow creates a GitHub release with the changelog section as its 
 
 ## Parts
 
-Each passive's footprint, LCSC part number and MPN are set by value in `PASSIVES` in `scripts/airfrog.py`. A second source's LCSC part number goes in `ALTS` and appears in the schematic's `LCSC alt` field. The ESP32-C3-MINI-1's second source is in its `LCSC alt` field.
+Each passive's footprint, LCSC part number and MPN are set by value in `PASSIVES` in `scripts/airfrog.py`. Alternative LCSC part numbers go in `ALTS` for passives, and in `LCSC alt` for other parts.
 
 The ESP32-C3-MINI-1 and XL-1010RGBC-WS2812B symbols are in `kicad-src/airfrog.kicad_sym`, and the XL-1010RGBC-WS2812B footprint is in `kicad-src/airfrog.pretty/`. All other symbols and footprints come from KiCad's stock libraries. The C3-MINI-1 uses KiCad's ESP32-C6-MINI-1 footprint and the S3-MINI-1 its ESP32-S2-MINI-1 footprint, which match Espressif's land patterns for those modules. KiCad has no 3D model of either module, so `kicad-src/airfrog.3dshapes/` has boxes of their size. It also has the LEDs' models, which `scripts/led_models.py` writes: the RGB LED, which KiCad has no model of, and the blue LED, whose KiCad model is uncoloured. If the schematic needs a new stock symbol library, add it to `kicad-src/sym-lib-table` or ERC fails.
 
@@ -198,6 +198,8 @@ The ESP32-C3-MINI-1 and XL-1010RGBC-WS2812B symbols are in `kicad-src/airfrog.ki
 | `scripts/drc_summary.py` | DRC report summary |
 | `scripts/crop_pcb.sh` | PCB region render script |
 | `scripts/jlc.py` | JLCPCB Gerber, BOM and CPL writer |
+| `scripts/gerbers.py` | Shared Gerber and drill file writer |
+| `scripts/panelise.py` | Panelisation script |
 | `scripts/render.sh` | Board render script |
 | `scripts/crop_image.py` | Render crop script |
 | `scripts/kicad_paths.py` | KiCad locations for the Python scripts |

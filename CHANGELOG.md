@@ -2,6 +2,11 @@
 
 All notable changes between versions are documented in this file.
 
+## Unreleased
+
+- Added some alternate parts
+- Added a panelisation script
+
 ## v0.2.1 - 2026-11-20
 
 - The boards are renamed Mini (ESP32-C3) and Pro (ESP32-S3).

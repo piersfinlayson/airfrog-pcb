@@ -51,7 +51,7 @@ VARIANTS = {
 
 Q_FET = {'LCSC': 'C5190214', 'Comment': 'Guangdong Hottech 2N7002DW', 'Footprint': 'Package_TO_SOT_SMD:SOT-363_SC-70-6'}
 Q_BJT = {'LCSC': 'C41375125', 'Comment': 'hongjiacheng MMDT3904'}
-DIODE = {'LCSC': 'C7502694', 'Comment': 'hongjiacheng BAT54WS', 'Footprint': 'Diode_SMD:D_SOD-323'}
+DIODE = {'LCSC': 'C7502694', 'LCSC alt': 'C3040452', 'Comment': 'hongjiacheng BAT54WS', 'Footprint': 'Diode_SMD:D_SOD-323'}
 BUTTON = {'LCSC': 'C720477', 'Comment': 'XUNPU TS-1088-AR02016', 'Footprint': 'Button_Switch_SMD:SW_SPST_TS-1088-xR020'}
 LED = {'LCSC': 'C22355736', 'Comment': 'XINGLIGHT XL-1005UBC', 'Footprint': 'LED_SMD:LED_0402_1005Metric'}
 RGB = {'LCSC': 'C5349953', 'Comment': 'XINGLIGHT XL-1010RGBC-WS2812B'}
